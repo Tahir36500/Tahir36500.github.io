@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tahir Sardar | ERP Solutions Engineer &amp; Software Architect</title>
+  <meta name="description" content="Tahir Sardar - Oracle ERP Solutions Engineer specializing in UAE FTA/Peppol and KSA ZATCA e-invoicing, Oracle EBS R12, Fusion Cloud, OIC, and automation." />
+  <meta property="og:title" content="Tahir Sardar | ERP Solutions Engineer" />
+  <meta property="og:description" content="Oracle EBS, Fusion Cloud, OIC, e-invoicing compliance (UAE/KSA) and automation." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236366f1'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>T</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+/* ===== 3D Theme variables ===== */
+:root {
+  --bg: #070b19;
+  --bg2: #0d142c;
+  --card: rgba(21, 29, 56, 0.72);
+  --card-border: rgba(99, 102, 241, 0.25);
+  --text: #f0f3ff;
+  --muted: #9aa3c0;
+  --accent: #6366f1;
+  --accent2: #22d3ee;
+  --accent-glow: rgba(99, 102, 241, 0.45);
+  --accent2-glow: rgba(34, 211, 238, 0.35);
+  --border: #1f2847;
+  --shadow-3d: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(99, 102, 241, 0.12);
+}
+
+[data-theme="light"] {
+  --bg: #f4f6fd;
+  --bg2: #e8ecf8;
+  --card: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(99, 102, 241, 0.2);
+  --text: #121629;
+  --muted: #535c7e;
+  --accent: #4f46e5;
+  --accent2: #0891b2;
+  --accent-glow: rgba(79, 70, 229, 0.25);
+  --accent2-glow: rgba(8, 145, 178, 0.2);
+  --border: #d2d8ee;
+  --shadow-3d: 0 16px 40px rgba(45, 55, 110, 0.15), 0 0 20px rgba(79, 70, 229, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 75px; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+  perspective: 1200px;
+}
+
+h1, h2, h3 { font-family: 'Poppins', sans-serif; line-height: 1.25; }
+a { color: var(--accent2); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--accent); text-decoration: none; }
+ul { list-style: none; }
+code { background: var(--bg2); padding: 2px 7px; border-radius: 6px; font-size: 0.86em; border: 1px solid var(--border); }
+.container { width: min(1140px, 92%); margin-inline: auto; position: relative; z-index: 2; }
+.narrow { width: min(800px, 92%); }
+.center { text-align: center; }
+.muted { color: var(--muted); font-size: 0.93rem; }
+:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
+
+/* ===== 3D Fullscreen WebGL Canvas ===== */
+#bg3d {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  box-shadow: 0 0 12px var(--accent2);
+  z-index: 300;
+}
+
+/* ===== Nav ===== */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 4%;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--card-border);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
+}
+.logo {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 1.45rem;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  text-shadow: 0 0 20px var(--accent-glow);
+}
+.logo span { color: var(--accent2); }
+.nav nav { display: flex; gap: 1.15rem; flex-wrap: wrap; }
+.nav nav a {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.25s, transform 0.25s;
+}
+.nav nav a:hover, .nav nav a.active {
+  color: var(--accent2);
+  transform: translateY(-1px);
+}
+.nav nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent2);
+  box-shadow: 0 0 8px var(--accent2);
+  transition: width 0.25s;
+}
+.nav nav a:hover::after, .nav nav a.active::after { width: 100%; }
+
+.menu-btn, .theme-btn {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  font-size: 1.05rem;
+  transition: transform 0.25s, box-shadow 0.25s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.menu-btn:hover, .theme-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 18px var(--accent-glow);
+}
+.menu-btn { display: none; }
+
+/* ===== Hero Section ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 7.5rem 0 4.5rem;
+  overflow: hidden;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.35;
+  z-index: 1;
+  pointer-events: none;
+}
+.b1 { width: 440px; height: 440px; background: var(--accent); top: -100px; right: -80px; }
+.b2 { width: 360px; height: 360px; background: var(--accent2); bottom: -80px; left: -80px; }
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+.eyebrow {
+  color: var(--accent2);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  display: inline-block;
+  margin-bottom: 0.4rem;
+}
+.hero h1 {
+  font-size: clamp(2.8rem, 6.2vw, 4.6rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--text) 40%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.typing {
+  font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+  margin: 0.5rem 0 1.2rem;
+  font-weight: 600;
+}
+#typed {
+  color: var(--accent2);
+  text-shadow: 0 0 18px var(--accent2-glow);
+}
+.cursor { animation: blink 1s infinite; color: var(--accent); }
+@keyframes blink { 50% { opacity: 0; } }
+.lead { color: var(--muted); max-width: 58ch; font-size: 1.05rem; }
+
+/* 3D Action Buttons */
+.btns { display: flex; gap: 1rem; flex-wrap: wrap; margin: 2rem 0 1.6rem; }
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.6rem;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.96rem;
+  font-family: inherit;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s, border-color 0.25s;
+  transform-style: preserve-3d;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+.btn:hover {
+  transform: translateY(-4px) translateZ(10px);
+  text-decoration: none;
+}
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent) 0%, #7c3aed 100%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 25px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+.btn.primary:hover {
+  box-shadow: 0 15px 35px var(--accent-glow), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+.btn.ghost {
+  background: color-mix(in srgb, var(--card) 60%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+.btn.ghost:hover {
+  border-color: var(--accent2);
+  color: var(--accent2);
+  box-shadow: 0 10px 25px var(--accent2-glow);
+}
+.btn.small { padding: 0.5rem 1.05rem; font-size: 0.85rem; margin-top: 1rem; }
+
+.socials { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.socials a {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.25s, transform 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.socials a:hover {
+  color: var(--accent2);
+  transform: translateY(-2px);
+  text-shadow: 0 0 12px var(--accent2-glow);
+}
+
+/* ===== 3D Hero Avatar & Interactive Core ===== */
+.avatar-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.hero-3d-scene {
+  width: min(380px, 86vw);
+  height: min(380px, 86vw);
+  position: relative;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 35px var(--accent-glow));
+  cursor: grab;
+}
+.hero-3d-scene:active { cursor: grabbing; }
+
+.avatar-badge {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 800 2.2rem 'Poppins', sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 30px var(--accent2), inset 0 2px 4px rgba(255,255,255,0.5);
+  pointer-events: none;
+  transform: translateZ(50px);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* 3D Floating Chips */
+.chip {
+  position: absolute;
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), 0 0 15px var(--accent-glow);
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s;
+  cursor: default;
+  z-index: 10;
+}
+.chip:hover {
+  border-color: var(--accent2);
+  box-shadow: 0 15px 35px var(--accent2-glow);
+  transform: translateZ(65px) scale(1.08) !important;
+}
+.c1 { top: 6%; left: -4%; animation: float3d-1 6s ease-in-out infinite; }
+.c2 { bottom: 12%; right: -6%; animation: float3d-2 7s ease-in-out infinite; }
+.c3 { bottom: -2%; left: 12%; animation: float3d-3 6.5s ease-in-out infinite; }
+
+@keyframes float3d-1 {
+  0%, 100% { transform: translateY(0) translateZ(40px) rotate(-2deg); }
+  50% { transform: translateY(-16px) translateZ(55px) rotate(2deg); }
+}
+@keyframes float3d-2 {
+  0%, 100% { transform: translateY(0) translateZ(45px) rotate(2deg); }
+  50% { transform: translateY(-18px) translateZ(60px) rotate(-3deg); }
+}
+@keyframes float3d-3 {
+  0%, 100% { transform: translateY(0) translateZ(35px) rotate(-1deg); }
+  50% { transform: translateY(-14px) translateZ(50px) rotate(3deg); }
+}
+
+/* ===== Sections General & 3D Lighting ===== */
+.section {
+  padding: 6.5rem 0;
+  position: relative;
+  z-index: 2;
+}
+.section.alt {
+  background: color-mix(in srgb, var(--bg2) 65%, transparent);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.title {
+  font-size: clamp(2rem, 4.2vw, 2.75rem);
+  text-align: center;
+  margin-bottom: 3rem;
+  letter-spacing: -0.5px;
+}
+.title span {
+  color: var(--accent2);
+  text-shadow: 0 0 25px var(--accent2-glow);
+}
+
+/* ===== 3D Interactive Cards Engine ===== */
+.card, .project, .client, .step, .facts, .t-card, .stat, .form {
+  position: relative;
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-3d);
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s, box-shadow 0.3s;
+  overflow: hidden;
+}
+
+/* Specular Glare Effect for 3D Cards */
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle 240px at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 255, 255, 0.15), transparent 75%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 20;
+}
+.card:hover .tilt-glare,
+.project:hover .tilt-glare,
+.client:hover .tilt-glare,
+.step:hover .tilt-glare,
+.t-card:hover .tilt-glare {
+  opacity: 1;
+}
+
+.card:hover, .client:hover, .step:hover, .t-card:hover {
+  border-color: rgba(99, 102, 241, 0.6);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.6), 0 0 35px var(--accent-glow);
+}
+
+/* Inner 3D pop effect for card elements */
+.card h3, .project h3, .step b, .ico, .thumb {
+  transform: translateZ(30px);
+  transform-style: preserve-3d;
+}
+.tags, .date, .p-body ul, .t-card ul {
+  transform: translateZ(20px);
+}
+
+/* About Grid */
+.about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.8rem; }
+.about-grid p { margin-bottom: 1.15rem; color: var(--muted); font-size: 1.02rem; }
+.about-grid strong { color: var(--text); }
+.facts {
+  padding: 1.8rem;
+  display: grid;
+  gap: 1rem;
+  align-self: start;
+}
+.facts li { display: flex; flex-direction: column; font-size: 0.96rem; }
+.facts b { font-size: 0.78rem; color: var(--accent2); text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* 3D Impact Stats */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; text-align: center; }
+.stat { padding: 2rem 1rem; }
+.stat b {
+  display: block;
+  font: 800 clamp(2.3rem, 5.2vw, 3.4rem) 'Poppins', sans-serif;
+  color: var(--accent2);
+  text-shadow: 0 0 25px var(--accent2-glow);
+  transform: translateZ(35px);
+}
+.stat span { color: var(--muted); font-size: 0.92rem; transform: translateZ(20px); display: block; }
+
+/* Skills & 3D Tracks */
+.skill-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 2.8rem; margin-bottom: 3.5rem; }
+.bar-top { display: flex; justify-content: space-between; font-size: 0.92rem; font-weight: 500; margin-bottom: 0.45rem; }
+.track {
+  height: 10px;
+  background: color-mix(in srgb, var(--border) 80%, #000);
+  border-radius: 99px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+}
+.track i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  box-shadow: 0 0 15px var(--accent2);
+  transition: width 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.skill-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.4rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+.tags span {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent2);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  padding: 0.25rem 0.75rem;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  transition: transform 0.2s, background 0.2s;
+}
+.tags span:hover {
+  transform: translateY(-2px) scale(1.05);
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* Timeline with 3D Depth */
+.timeline { position: relative; max-width: 860px; margin: auto; padding-left: 2.2rem; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(var(--accent), var(--accent2));
+  box-shadow: 0 0 12px var(--accent);
+}
+.t-item { position: relative; margin-bottom: 2.4rem; }
+.dot {
+  position: absolute;
+  left: -2.2rem;
+  top: 1.8rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent2);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent2) 25%, transparent), 0 0 15px var(--accent2);
+}
+.t-card { padding: 1.8rem; }
+.date { display: inline-block; color: var(--accent2); font-size: 0.85rem; font-weight: 600; }
+.org { color: var(--accent); font-weight: 600; font-size: 1.05rem; }
+.t-card ul, .p-body ul { margin-top: 1rem; display: grid; gap: 0.65rem; }
+.t-card li, .p-body li { position: relative; padding-left: 1.3rem; color: var(--muted); font-size: 0.95rem; }
+.t-card li::before, .p-body li::before { content: "▹"; position: absolute; left: 0; color: var(--accent2); font-size: 1.1rem; }
+.t-card li b, .p-body li b { color: var(--text); }
+
+/* Projects Grid */
+.filters { display: flex; justify-content: center; gap: 0.7rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.filter {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--card-border);
+  padding: 0.55rem 1.3rem;
+  border-radius: 99px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.filter.active, .filter:hover {
+  background: linear-gradient(135deg, var(--accent), #7c3aed);
+  border-color: rgba(255,255,255,0.3);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--accent-glow);
+}
+
+.projects { display: grid; gap: 2rem; }
+.project {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  border-radius: 22px;
+}
+.project.hide { display: none; }
+.thumb {
+  display: grid;
+  place-items: center;
+  font-size: 4.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.15), transparent);
+  pointer-events: none;
+}
+.t1 { background: linear-gradient(135deg, #4f46e5, #06b6d4); }
+.t2 { background: linear-gradient(135deg, #dc2626, #f59e0b); }
+.t3 { background: linear-gradient(135deg, #059669, #0ea5e9); }
+.t4 { background: linear-gradient(135deg, #7c3aed, #db2777); }
+.p-body { padding: 2rem; }
+.p-body h3 { font-size: 1.35rem; margin-bottom: 0.35rem; }
+
+/* Clients, Services, Steps */
+.clients { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin-top: 2.2rem; }
+.client {
+  padding: 1.3rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.client b { font-size: 1.02rem; transform: translateZ(25px); }
+.client span { color: var(--muted); font-size: 0.88rem; transform: translateZ(15px); }
+
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem; }
+.grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.ico { font-size: 2.4rem; margin-bottom: 0.6rem; display: inline-block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3)); }
+.service p, .step p { color: var(--muted); font-size: 0.95rem; transform: translateZ(20px); }
+.step { padding: 1.8rem; }
+.step b { font: 800 2.6rem 'Poppins', sans-serif; color: var(--accent2); display: block; margin-bottom: 0.3rem; text-shadow: 0 0 20px var(--accent2-glow); }
+.edu { max-width: 680px; margin: auto; text-align: center; padding: 2.2rem; }
+
+/* FAQ Accordion */
+details {
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 1.15rem 1.4rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-3d);
+  transition: all 0.3s ease;
+}
+details[open] { border-color: var(--accent2); box-shadow: 0 10px 30px var(--accent2-glow); }
+summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; user-select: none; }
+details p { margin-top: 0.8rem; color: var(--muted); }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; }
+.contact-list { display: grid; gap: 1rem; margin-top: 1.4rem; }
+.contact-list li { font-size: 1rem; display: flex; align-items: center; gap: 0.6rem; }
+.form { padding: 2rem; display: grid; gap: 1.2rem; }
+.form label { display: grid; gap: 0.4rem; font-weight: 500; font-size: 0.92rem; }
+.form input, .form textarea {
+  background: color-mix(in srgb, var(--bg) 80%, #000);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.form input:focus, .form textarea:focus {
+  outline: none;
+  border-color: var(--accent2);
+  box-shadow: 0 0 15px var(--accent2-glow);
+}
+
+.footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2.5rem 4%;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  display: grid;
+  gap: 0.8rem;
+  justify-items: center;
+  color: var(--muted);
+}
+.to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s, box-shadow 0.3s;
+  z-index: 250;
+  box-shadow: 0 8px 25px var(--accent-glow);
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-4px) scale(1.1); box-shadow: 0 12px 35px var(--accent2-glow); }
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .menu-btn { display: block; }
+  .nav nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--bg);
+    padding: 1.2rem 4%;
+    border-bottom: 1px solid var(--border);
+    display: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+  .nav nav.open { display: flex; }
+  .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .avatar-wrap { order: -1; min-height: 340px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .skill-bars { grid-template-columns: 1fr; }
+  .project { grid-template-columns: 1fr; }
+  .thumb { padding: 2rem; }
+}
+
+</style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <!-- 3D Interactive WebGL Background Canvas -->
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+
+  <div class="progress" id="progress"></div>
+
+  <header class="nav" id="nav">
+    <a href="#home" class="logo">Tahir<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <nav id="menu" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#stats">Impact</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#clients">Clients</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark/light mode">🌙</button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <div class="container hero-grid">
+        <div class="reveal">
+          <p class="eyebrow">👋 Hello, I'm</p>
+          <h1>Tahir Sardar</h1>
+          <h2 class="typing">I build <span id="typed"></span><span class="cursor">|</span></h2>
+          <p class="lead">ERP Solutions Engineer &amp; Software Architect with 4+ years delivering enterprise-grade Oracle customizations, regulatory e-invoicing (UAE FTA/Peppol &amp; KSA ZATCA Phase 2) and full-cycle digital transformations for MENA enterprises.</p>
+          <div class="btns">
+            <a href="#projects" class="btn primary">View Projects</a>
+            <a href="#contact" class="btn ghost">Contact Me</a>
+            <a href="https://www.linkedin.com/in/tahir-sardar-2b5208301/" target="_blank" rel="noopener" class="btn ghost">LinkedIn ↗</a>
+          </div>
+          <div class="socials">
+            <a href="https://github.com/Tahir36500" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+            <a href="https://www.linkedin.com/in/tahir-sardar-2b5208301/" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+            <a href="https://www.fiverr.com/tahir0111" target="_blank" rel="noopener" aria-label="Fiverr">Fiverr</a>
+            <a href="mailto:tahir@oradigitals.com" aria-label="Email">Email</a>
+          </div>
+        </div>
+        <div class="avatar-wrap reveal" id="hero3dWrap">
+          <div id="hero3dCanvas" class="hero-3d-scene" aria-label="Interactive 3D Enterprise Data Core"></div>
+          <div class="avatar-badge" aria-label="Tahir Sardar Avatar Badge">TS</div>
+          <div class="chip c1" data-tilt-depth="50">⚡ Oracle EBS R12</div>
+          <div class="chip c2" data-tilt-depth="60">🛡️ ZATCA · Peppol</div>
+          <div class="chip c3" data-tilt-depth="45">☁️ OIC · Fusion</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="title reveal">About <span>Me</span></h2>
+        <div class="about-grid">
+          <div class="reveal">
+            <p>I'm a results-driven ERP Solutions Engineer based in <strong>Okara, Pakistan</strong>, working at <strong>OraDigitals</strong>, the technical delivery subsidiary of <strong>Flick Network</strong>. I specialise in making Oracle ERP systems compliant, automated and secure.</p>
+            <p>My work covers architecting UAE FTA/Peppol and KSA ZATCA Phase 2 e-invoicing for tier-one MENA enterprises on Oracle E-Business Suite R12, Oracle Fusion Cloud and Oracle Integration Cloud (OIC).</p>
+            <p>I engineer custom Oracle Forms/Reports, high-volume PL/SQL API engines, WebLogic security extensions (2FA/MFA), and automated middleware pipelines using Java, Python and n8n, and I'm increasingly building AI-assisted ERP automation.</p>
+          </div>
+          <ul class="facts reveal">
+            <li><b>📍 Location</b> Okara, Pakistan</li>
+            <li><b>🏢 Company</b> OraDigitals (Flick Network)</li>
+            <li><b>🎓 Degree</b> BBIT, University of Okara (2026)</li>
+            <li><b>⏱ Experience</b> 4+ years</li>
+            <li><b>🌍 Markets</b> UAE · KSA</li>
+            <li><b>✉ Email</b> <a href="mailto:tahir@oradigitals.com">tahir@oradigitals.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="stats" class="section alt">
+      <div class="container stats">
+        <div class="stat reveal"><b data-count="30" data-suffix="+">0</b><span>Enterprise clients</span></div>
+        <div class="stat reveal"><b data-count="4" data-suffix="+">0</b><span>Years experience</span></div>
+        <div class="stat reveal"><b data-count="2">0</b><span>Regulatory regimes (FTA &amp; ZATCA)</span></div>
+        <div class="stat reveal"><b data-count="4">0</b><span>Flagship projects</span></div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="title reveal">Technical <span>Skills</span></h2>
+        <div class="skill-bars reveal">
+          <div class="bar"><div class="bar-top"><span>Oracle EBS R12 (AR, AP, OM, INV)</span><span>95%</span></div><div class="track"><i data-w="95"></i></div></div>
+          <div class="bar"><div class="bar-top"><span>PL/SQL &amp; SQL</span><span>93%</span></div><div class="track"><i data-w="93"></i></div></div>
+          <div class="bar"><div class="bar-top"><span>Oracle Forms &amp; Reports / BI Publisher</span><span>92%</span></div><div class="track"><i data-w="92"></i></div></div>
+          <div class="bar"><div class="bar-top"><span>Oracle Fusion Cloud &amp; OIC</span><span>85%</span></div><div class="track"><i data-w="85"></i></div></div>
+          <div class="bar"><div class="bar-top"><span>Java (JSP, Servlets, Concurrent Programs)</span><span>85%</span></div><div class="track"><i data-w="85"></i></div></div>
+          <div class="bar"><div class="bar-top"><span>REST/SOAP, JSON/XML &amp; n8n Automation</span><span>90%</span></div><div class="track"><i data-w="90"></i></div></div>
+          <div class="bar"><div class="bar-top"><span>Python &amp; Flask</span><span>80%</span></div><div class="track"><i data-w="80"></i></div></div>
+          <div class="bar"><div class="bar-top"><span>WebLogic, Linux &amp; Docker</span><span>82%</span></div><div class="track"><i data-w="82"></i></div></div>
+        </div>
+        <div class="skill-cards">
+          <article class="card reveal"><h3>🏢 Enterprise ERP &amp; Cloud</h3><div class="tags"><span>Oracle EBS R12</span><span>AR</span><span>AP</span><span>OM</span><span>INV</span><span>System Administrator</span><span>Fusion Financials</span><span>OIC</span></div></article>
+          <article class="card reveal"><h3>🛠 Oracle Dev Tools</h3><div class="tags"><span>Oracle Forms 10g/R12</span><span>Oracle Reports</span><span>BI Publisher</span><span>Fusion Data Models</span><span>SQL*Plus</span><span>SQL Developer</span><span>Workflow Builder</span></div></article>
+          <article class="card reveal"><h3>💻 Languages &amp; Middleware</h3><div class="tags"><span>PL/SQL</span><span>SQL</span><span>Python</span><span>Java</span><span>JSP</span><span>Servlets</span><span>JavaScript</span><span>Bash</span><span>PowerShell</span></div></article>
+          <article class="card reveal"><h3>🔌 APIs, Compliance &amp; Automation</h3><div class="tags"><span>REST</span><span>SOAP</span><span>JSON/XML</span><span>n8n</span><span>Webhooks</span><span>UAE FTA / Peppol</span><span>KSA ZATCA Phase 2</span></div></article>
+          <article class="card reveal"><h3>🔐 Infra, Security &amp; DevOps</h3><div class="tags"><span>WebLogic</span><span>EBS 12.2 adop</span><span>Docker</span><span>Oracle Linux</span><span>Ubuntu</span><span>Hyper-V</span><span>VirtualBox</span><span>WSL 2</span><span>Git/GitHub</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section alt">
+      <div class="container">
+        <h2 class="title reveal">Work <span>Experience</span></h2>
+        <div class="timeline">
+          <div class="t-item reveal">
+            <div class="dot"></div>
+            <div class="t-card">
+              <span class="date">August 2022 – Present</span>
+              <h3>ERP Solutions &amp; Software Engineer</h3>
+              <p class="org">OraDigitals (A Subsidiary of Flick Network) · Okara, Pakistan</p>
+              <p class="muted">4 years; operating under Flick Network since 2025</p>
+              <ul>
+                <li><b>Enterprise E-Invoicing Architecture (MENA):</b> designed, developed and rolled out end-to-end AR (Outbound) and AP (Inbound) e-invoicing integrations with the Flick Network compliance platform across the UAE and KSA, for 30+ enterprise clients on Oracle EBS R12 and Oracle Fusion Cloud.</li>
+                <li><b>Custom Oracle EBS Modules &amp; Dashboards:</b> architected MOAC Oracle Forms dashboards, staging schemas and PL/SQL REST/JSON orchestration packages for real-time and batch tax invoice transmission, PDF/XML rendering and automated reconciliation.</li>
+                <li><b>Oracle Fusion Cloud &amp; OIC Integration:</b> built custom SQL Data Models, BI Publisher reports and OIC workflows to extract, transform and transmit compliant e-invoices with automated status write-backs to Fusion ERP.</li>
+                <li><b>E-Commerce &amp; OMS Middleware Pipelines:</b> designed high-volume pipelines using Java, Python and n8n to sync inventory, customer masters, order fulfilment and accounting data between Shopify/WooCommerce and Oracle ERP.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="t-item reveal">
+            <div class="dot"></div>
+            <div class="t-card">
+              <span class="date">2026</span>
+              <h3>Bachelor of Business and Information Technology</h3>
+              <p class="org">University of Okara · Pakistan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="title reveal">Featured <span>Projects</span></h2>
+        <div class="filters reveal">
+          <button class="filter active" data-f="all">All</button>
+          <button class="filter" data-f="erp">ERP</button>
+          <button class="filter" data-f="compliance">Compliance</button>
+          <button class="filter" data-f="security">Security</button>
+          <button class="filter" data-f="ai">AI &amp; Automation</button>
+        </div>
+        <div class="projects">
+          <article class="project reveal" data-cat="erp compliance">
+            <div class="thumb t1">🧾</div>
+            <div class="p-body">
+              <h3>Enterprise E-Invoicing &amp; Regulatory Compliance Rollouts</h3>
+              <p class="muted">Flick Network · UAE &amp; KSA · 30+ clients on Oracle EBS R12 and Fusion Cloud/OIC</p>
+              <ul>
+                <li><b>End-to-end compliance:</b> deployed solutions conforming to UAE FTA/Peppol and KSA ZATCA Phase 2 mandates.</li>
+                <li><b>AR/AP dashboards:</b> MOAC-enabled Oracle Forms to filter across Operating Units, validate DFF/tax attributes, run batch/single API transmissions, inspect JSON payloads and view e-invoice PDFs.</li>
+                <li><b>Payload engine:</b> modular PL/SQL packages and staging tables building nested JSON from Receivables/Payables, with REST authentication and error handling.</li>
+                <li><b>Reconciliation &amp; audit:</b> Java concurrent program plus BI Publisher suite polling Flick APIs, comparing portal status to ledgers and flagging unsubmitted/rejected invoices.</li>
+                <li><b>Fusion &amp; OIC (e&amp; / Etisalat):</b> BIP data models and OIC flows for bidirectional invoice sync and status updates.</li>
+              </ul>
+              <div class="tags"><span>Oracle EBS R12</span><span>PL/SQL</span><span>Forms 10g</span><span>BI Publisher</span><span>Java</span><span>REST</span><span>Fusion</span><span>OIC</span></div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-cat="security erp">
+            <div class="thumb t2">🔐</div>
+            <div class="p-body">
+              <h3>Oracle EBS R12 Custom 2-Factor Authentication (MFA)</h3>
+              <p class="muted">Royal Group · UAE</p>
+              <ul>
+                <li><b>Login security architecture:</b> custom 2FA/OTP workflow integrated into the native R12.2 login lifecycle (<code>AppsLocalLogin1.jsp</code>).</li>
+                <li><b>Repository whitelisting:</b> resolved R12.2 security filter blocks with the WLDataMigration utility to register custom authentication entry points.</li>
+                <li><b>WebLogic MIME optimisation:</b> bypassed static path and MIME-type restrictions by inlining client-side MFA scripts and UI into compiled JSP.</li>
+                <li><b>Zero-downtime deployment:</b> synchronised across both file systems so it persists through adop patching cycles.</li>
+              </ul>
+              <div class="tags"><span>EBS R12.2</span><span>JSP</span><span>WebLogic</span><span>JavaScript</span><span>Linux/Bash</span><span>WLDataMigration</span></div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-cat="erp ai">
+            <div class="thumb t3">📦</div>
+            <div class="p-body">
+              <h3>Corporate Order Management System Transformation</h3>
+              <p class="muted">Treet Group of Companies</p>
+              <ul>
+                <li><b>Full-cycle transformation:</b> from requirements and gap analysis to production release.</li>
+                <li><b>Storefront-to-ERP middleware:</b> Java REST/SOAP layer integrating WooCommerce with EBS R12 for order creation, real-time inventory reservation, customer sync and accounting entries.</li>
+                <li><b>Warehouse &amp; fulfilment forms:</b> Move Order replenishment, Order View monitors and Order Dispatch Forms/Reports with automated gate-pass printing and shipment tracking.</li>
+                <li><b>Migration governance:</b> authored and executed UAT-to-production protocols and checklists for schemas, packages, middleware and Forms/Reports.</li>
+              </ul>
+              <div class="tags"><span>EBS R12 OM/INV/AR</span><span>PL/SQL</span><span>Forms &amp; Reports</span><span>Java</span><span>WooCommerce API</span></div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-cat="ai">
+            <div class="thumb t4">🤖</div>
+            <div class="p-body">
+              <h3>Local Multimodal AI &amp; ERP Automation Agent</h3>
+              <p class="muted">Personal / R&amp;D project</p>
+              <ul>
+                <li>Local multimodal AI assistant and middleware router linking local OS hardware controls and structured document/invoice extraction pipelines to cloud ERP automation workflows through an n8n webhook router.</li>
+              </ul>
+              <div class="tags"><span>Python</span><span>Flask</span><span>Claude / Gemini APIs</span><span>n8n</span><span>Webhooks</span><span>REST</span></div>
+              <a class="btn small ghost" href="https://github.com/Tahir36500" target="_blank" rel="noopener">See GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTS -->
+    <section id="clients" class="section alt">
+      <div class="container">
+        <h2 class="title reveal">Trusted by <span>Enterprises</span></h2>
+        <p class="center muted reveal">Selected e-invoicing rollouts on Oracle EBS R12 and Oracle Fusion Cloud &amp; OIC (30+ clients in total)</p>
+        <div class="clients">
+          <div class="client reveal"><b>Target Engineering Construction Company LLC</b><span>🇦🇪 UAE · Construction</span></div>
+          <div class="client reveal"><b>SFFECO Global FZE</b><span>🇦🇪 UAE</span></div>
+          <div class="client reveal"><b>Averda Waste &amp; Environmental LLC</b><span>🇦🇪 UAE · Environmental</span></div>
+          <div class="client reveal"><b>Pharmatrade LLC</b><span>🇦🇪 UAE · Pharma</span></div>
+          <div class="client reveal"><b>NAFFCO</b><span>🇸🇦 KSA · Fire safety</span></div>
+          <div class="client reveal"><b>e&amp; / Etisalat</b><span>🇦🇪 UAE · Telecom</span></div>
+          <div class="client reveal"><b>Royal Group</b><span>🇦🇪 UAE · EBS MFA</span></div>
+          <div class="client reveal"><b>Treet Group of Companies</b><span>OMS transformation</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+      <div class="container">
+        <h2 class="title reveal">What I <span>Offer</span></h2>
+        <div class="grid3">
+          <article class="card service reveal"><div class="ico">🧾</div><h3>E-Invoicing Compliance</h3><p>UAE FTA/Peppol and KSA ZATCA Phase 2 integration for Oracle EBS and Fusion with reconciliation and audit reporting.</p></article>
+          <article class="card service reveal"><div class="ico">⚙️</div><h3>Oracle EBS Customization</h3><p>Custom Forms, Reports, PL/SQL APIs, workflows, DFF validations and MOAC dashboards.</p></article>
+          <article class="card service reveal"><div class="ico">☁️</div><h3>Fusion Cloud &amp; OIC</h3><p>BI Publisher data models, OIC integrations and automated write-backs for Fusion ERP.</p></article>
+          <article class="card service reveal"><div class="ico">🔐</div><h3>EBS Security (2FA/MFA)</h3><p>Custom OTP login, WebLogic hardening and adop-safe deployments for R12.2.</p></article>
+          <article class="card service reveal"><div class="ico">🔄</div><h3>Middleware &amp; Integrations</h3><p>Java, Python and n8n pipelines between Shopify/WooCommerce and Oracle ERP.</p></article>
+          <article class="card service reveal"><div class="ico">🤖</div><h3>AI &amp; Workflow Automation</h3><p>Document/invoice extraction and AI agents wired to ERP through webhooks.</p></article>
+        </div>
+        <p class="center reveal" style="margin-top:2rem"><a class="btn primary" href="https://www.fiverr.com/tahir0111" target="_blank" rel="noopener">Hire me on Fiverr ↗</a></p>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="section alt">
+      <div class="container">
+        <h2 class="title reveal">How I <span>Work</span></h2>
+        <div class="grid4">
+          <div class="step reveal"><b>01</b><h3>Discover</h3><p>Requirements, gap analysis and compliance scoping.</p></div>
+          <div class="step reveal"><b>02</b><h3>Design</h3><p>Schema, API contracts and payload mapping.</p></div>
+          <div class="step reveal"><b>03</b><h3>Build &amp; Test</h3><p>PL/SQL, Forms, Java and OIC development with UAT.</p></div>
+          <div class="step reveal"><b>04</b><h3>Deploy &amp; Support</h3><p>Governed migration to production and ongoing support.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="section">
+      <div class="container">
+        <h2 class="title reveal">Education</h2>
+        <div class="card edu reveal">
+          <h3>🎓 Bachelor of Business and Information Technology</h3>
+          <p class="org">University of Okara · Pakistan</p>
+          <span class="date">2026</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section alt">
+      <div class="container narrow">
+        <h2 class="title reveal">FAQ</h2>
+        <details class="reveal"><summary>Which ERP versions do you work with?</summary><p>Oracle E-Business Suite R12 / R12.2 and Oracle Fusion Cloud with Oracle Integration Cloud.</p></details>
+        <details class="reveal"><summary>Which e-invoicing regulations do you cover?</summary><p>UAE FTA / Peppol and KSA ZATCA Phase 2, via the Flick Network compliance platform.</p></details>
+        <details class="reveal"><summary>Can you integrate e-commerce stores with Oracle?</summary><p>Yes. I build Java, Python and n8n middleware for Shopify and WooCommerce.</p></details>
+        <details class="reveal"><summary>How can I hire you?</summary><p>Email me at tahir@oradigitals.com, message me on LinkedIn, or order via Fiverr.</p></details>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="title reveal">Get In <span>Touch</span></h2>
+        <div class="contact-grid">
+          <div class="reveal">
+            <p>Have an Oracle ERP, e-invoicing or automation project? Let's talk.</p>
+            <ul class="contact-list">
+              <li>✉ <a href="mailto:tahir@oradigitals.com">tahir@oradigitals.com</a></li>
+              <li>💼 <a href="https://www.linkedin.com/in/tahir-sardar-2b5208301/" target="_blank" rel="noopener">linkedin.com/in/tahir-sardar-2b5208301</a></li>
+              <li>🐙 <a href="https://github.com/Tahir36500" target="_blank" rel="noopener">github.com/Tahir36500</a></li>
+              <li>🟢 <a href="https://www.fiverr.com/tahir0111" target="_blank" rel="noopener">fiverr.com/tahir0111</a></li>
+              <li>📍 Okara, Pakistan</li>
+            </ul>
+          </div>
+          <form id="contactForm" class="form reveal" novalidate>
+            <label>Name<input type="text" id="name" required /></label>
+            <label>Email<input type="email" id="email" required /></label>
+            <label>Message<textarea id="message" rows="5" required></textarea></label>
+            <button class="btn primary" type="submit">Send Message</button>
+            <p id="formMsg" class="muted" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Tahir Sardar. All rights reserved.</p>
+    <p class="socials">
+      <a href="https://github.com/Tahir36500" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/tahir-sardar-2b5208301/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.fiverr.com/tahir0111" target="_blank" rel="noopener">Fiverr</a>
+      <a href="mailto:tahir@oradigitals.com">Email</a>
+    </p>
+  </footer>
+
+  <button id="toTop" class="to-top" aria-label="Back to top">↑</button>
+  <script>
+/* ==========================================================================
+   Tahir Sardar Portfolio - Interactive 3D WebGL & Physics Tilt Engine
+   ========================================================================== */
+
+const $ = (s, c = document) => c.querySelector(s);
+const $ = (s, c = document) => [...c.querySelectorAll(s)];
+
+// ==========================================
+// 1. THEME MANAGEMENT & 3D PALETTE UPDATE
+// ==========================================
+const root = document.documentElement;
+const themeBtn = $('#themeBtn');
+
+const setTheme = (theme) => {
+  root.setAttribute('data-theme', theme);
+  themeBtn.textContent = theme === 'dark' ? '🌙' : '☀️';
+  localStorage.setItem('theme', theme);
+  if (window.updateThreeTheme) {
+    window.updateThreeTheme(theme);
+  }
+};
+
+const savedTheme = localStorage.getItem('theme') || 'dark';
+setTheme(savedTheme);
+
+themeBtn.addEventListener('click', () => {
+  const current = root.getAttribute('data-theme');
+  setTheme(current === 'dark' ? 'light' : 'dark');
+});
+
+// ==========================================
+// 2. MOBILE NAVIGATION DRAWER
+// ==========================================
+const menu = $('#menu');
+const menuBtn = $('#menuBtn');
+
+menuBtn.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+});
+$('#menu a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+// ==========================================
+// 3. DYNAMIC ROLE TYPEWRITER
+// ==========================================
+const roles = [
+  'Oracle ERP Solutions',
+  'UAE FTA & KSA ZATCA E-Invoicing',
+  'Oracle EBS R12 & Fusion Cloud',
+  'PL/SQL & Forms Customizations',
+  'OIC Workflows & WebLogic 2FA',
+  'n8n & AI ERP Automations'
+];
+let roleIdx = 0;
+let charIdx = 0;
+let isDeleting = false;
+
+(function typeLoop() {
+  const target = $('#typed');
+  if (!target) return;
+  const currentRole = roles[roleIdx];
+  target.textContent = currentRole.slice(0, charIdx);
+
+  if (!isDeleting && charIdx++ === currentRole.length) {
+    isDeleting = true;
+    return setTimeout(typeLoop, 1600);
+  }
+  if (isDeleting && charIdx-- === 0) {
+    isDeleting = false;
+    roleIdx = (roleIdx + 1) % roles.length;
+  }
+  setTimeout(typeLoop, isDeleting ? 35 : 75);
+})();
+
+// ==========================================
+// 4. METRIC COUNTERS & SKILL BAR ANIMATIONS
+// ==========================================
+const animateCounter = (el) => {
+  const target = +el.dataset.count;
+  const suffix = el.dataset.suffix || '';
+  let count = 0;
+  const step = Math.max(1, Math.ceil(target / 45));
+  const timer = setInterval(() => {
+    count = Math.min(target, count + step);
+    el.textContent = count + suffix;
+    if (count >= target) clearInterval(timer);
+  }, 35);
+};
+
+const scrollObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('in');
+
+    // Trigger skill progress bars
+    $('.track i', entry.target).forEach(bar => {
+      bar.style.width = bar.dataset.w + '%';
+    });
+
+    // Trigger stat counters
+    $('[data-count]', entry.target).forEach(animateCounter);
+    if (entry.target.matches('[data-count]')) animateCounter(entry.target);
+
+    scrollObserver.unobserve(entry.target);
+  });
+}, { threshold: 0.15 });
+
+$('.reveal').forEach(el => scrollObserver.observe(el));
+
+// ==========================================
+// 5. PROJECT CATEGORY FILTER
+// ==========================================
+$('.filter').forEach(btn => btn.addEventListener('click', () => {
+  $('.filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const cat = btn.dataset.f;
+
+  $('.project').forEach(project => {
+    const categories = project.dataset.cat.split(' ');
+    const isVisible = cat === 'all' || categories.includes(cat);
+    project.classList.toggle('hide', !isVisible);
+  });
+}));
+
+// ==========================================
+// 6. SCROLL PROGRESS & BACK-TO-TOP
+// ==========================================
+const toTop = $('#toTop');
+const sections = $('main section[id]');
+
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const scrolled = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+  $('#progress').style.width = scrolled + '%';
+
+  toTop.classList.toggle('show', doc.scrollTop > 500);
+
+  const activeSection = sections.filter(sec => sec.offsetTop - 140 <= doc.scrollTop).pop();
+  $('#menu a').forEach(a => {
+    const href = a.getAttribute('href');
+    a.classList.toggle('active', activeSection && href === '#' + activeSection.id);
+  });
+}, { passive: true });
+
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// ==========================================
+// 7. CONTACT FORM SUBMISSION
+// ==========================================
+$('#contactForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = $('#name').value.trim();
+  const email = $('#email').value.trim();
+  const msg = $('#message').value.trim();
+  const out = $('#formMsg');
+
+  if (!name || !/^\S+@\S+\.\S+$/.test(email) || !msg) {
+    out.textContent = '⚠️ Please fill out all fields with a valid email address.';
+    out.style.color = '#f87171';
+    return;
+  }
+
+  const subject = encodeURIComponent(`Enterprise Inquiry from ${name}`);
+  const body = encodeURIComponent(`${msg}\n\nFrom: ${name} (${email})`);
+  window.location.href = `mailto:tahir@oradigitals.com?subject=${subject}&body=${body}`;
+  out.textContent = '🚀 Opening your email client to send message...';
+  out.style.color = '#34d399';
+});
+
+$('#year').textContent = new Date().getFullYear();
+
+// ==========================================================================
+// 8. TRUE 3D PARALLAX TILT & SPECULAR GLARE ENGINE (Vanilla JS)
+// ==========================================================================
+const init3DTilt = () => {
+  const tiltElements = $(
+    '.card, .project, .client, .step, .facts, .t-card, .stat, .form, .edu'
+  );
+
+  tiltElements.forEach(el => {
+    // Inject specular glare element
+    if (!el.querySelector('.tilt-glare')) {
+      const glare = document.createElement('div');
+      glare.className = 'tilt-glare';
+      el.appendChild(glare);
+    }
+
+    let bounds;
+    let mouseX = 0, mouseY = 0;
+    let isHovered = false;
+
+    const onMouseEnter = () => {
+      bounds = el.getBoundingClientRect();
+      isHovered = true;
+    };
+
+    const onMouseMove = (e) => {
+      if (!bounds) bounds = el.getBoundingClientRect();
+      const x = e.clientX - bounds.left;
+      const y = e.clientY - bounds.top;
+
+      const px = (x / bounds.width) * 2 - 1;   // -1 to 1
+      const py = (y / bounds.height) * 2 - 1;  // -1 to 1
+
+      // 3D rotation angles
+      const rotateX = -py * 12; // tilt angle
+      const rotateY = px * 12;
+
+      el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+
+      // Update glare reflection position
+      el.style.setProperty('--glare-x', `${(x / bounds.width) * 100}%`);
+      el.style.setProperty('--glare-y', `${(y / bounds.height) * 100}%`);
+    };
+
+    const onMouseLeave = () => {
+      isHovered = false;
+      el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+    };
+
+    el.addEventListener('mouseenter', onMouseEnter);
+    el.addEventListener('mousemove', onMouseMove);
+    el.addEventListener('mouseleave', onMouseLeave);
+  });
+};
+
+init3DTilt();
+
+// ==========================================================================
+// 9. THREE.JS 3D FULLSCREEN BACKGROUND (Constellation / Neural Stars)
+// ==========================================================================
+const initThreeBackground = () => {
+  if (typeof THREE === 'undefined') return;
+  const canvas = document.getElementById('bg3d');
+  if (!canvas) return;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.z = 250;
+
+  // Generate 3D Particle Cloud
+  const particleCount = 280;
+  const geometry = new THREE.BufferGeometry();
+  const positions = new Float32Array(particleCount * 3);
+  const colors = new Float32Array(particleCount * 3);
+
+  const color1 = new THREE.Color(0x6366f1); // Indigo
+  const color2 = new THREE.Color(0x22d3ee); // Cyan
+
+  for (let i = 0; i < particleCount; i++) {
+    const i3 = i * 3;
+    positions[i3] = (Math.random() - 0.5) * 850;
+    positions[i3 + 1] = (Math.random() - 0.5) * 850;
+    positions[i3 + 2] = (Math.random() - 0.5) * 600;
+
+    const mixedColor = color1.clone().lerp(color2, Math.random());
+    colors[i3] = mixedColor.r;
+    colors[i3 + 1] = mixedColor.g;
+    colors[i3 + 2] = mixedColor.b;
+  }
+
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+  // Circular glowing particle texture
+  const makeDiscTexture = () => {
+    const c = document.createElement('canvas');
+    c.width = 64; c.height = 64;
+    const ctx = c.getContext('2d');
+    const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, 'rgba(255,255,255,1)');
+    grad.addColorStop(0.3, 'rgba(99,102,241,0.8)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 64, 64);
+    const texture = new THREE.CanvasTexture(c);
+    return texture;
+  };
+
+  const material = new THREE.PointsMaterial({
+    size: 5.5,
+    vertexColors: true,
+    map: makeDiscTexture(),
+    transparent: true,
+    opacity: 0.8,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+
+  const particles = new THREE.Points(geometry, material);
+  scene.add(particles);
+
+  // Mouse Parallax
+  let mouseTargetX = 0, mouseTargetY = 0;
+  let mouseCurrX = 0, mouseCurrY = 0;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseTargetX = (e.clientX - window.innerWidth / 2) * 0.08;
+    mouseTargetY = (e.clientY - window.innerHeight / 2) * 0.08;
+  }, { passive: true });
+
+  // Theme updater for Three scene
+  window.updateThreeTheme = (theme) => {
+    material.opacity = theme === 'dark' ? 0.8 : 0.45;
+  };
+
+  const clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const elapsedTime = clock.getElapsedTime();
+
+    particles.rotation.y = elapsedTime * 0.04;
+    particles.rotation.x = elapsedTime * 0.02;
+
+    mouseCurrX += (mouseTargetX - mouseCurrX) * 0.05;
+    mouseCurrY += (mouseTargetY - mouseCurrY) * 0.05;
+
+    camera.position.x = mouseCurrX;
+    camera.position.y = -mouseCurrY;
+    camera.lookAt(scene.position);
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+};
+
+// ==========================================================================
+// 10. INTERACTIVE 3D HERO ENTERPRISE DATA CORE (Three.js WebGL Object)
+// ==========================================================================
+const initHero3DScene = () => {
+  if (typeof THREE === 'undefined') return;
+  const container = document.getElementById('hero3dCanvas');
+  if (!container) return;
+
+  const width = container.clientWidth || 360;
+  const height = container.clientHeight || 360;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+  camera.position.z = 28;
+
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  container.appendChild(renderer.domElement);
+
+  // Group containing all 3D geometries
+  const coreGroup = new THREE.Group();
+  scene.add(coreGroup);
+
+  // 1. Outer Wireframe Geodesic Sphere
+  const outerGeom = new THREE.IcosahedronGeometry(9, 2);
+  const outerMat = new THREE.MeshBasicMaterial({
+    color: 0x6366f1,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.55
+  });
+  const outerSphere = new THREE.Mesh(outerGeom, outerMat);
+  coreGroup.add(outerSphere);
+
+  // 2. Inner Glowing Solid Faceted Core
+  const innerGeom = new THREE.OctahedronGeometry(5.2, 0);
+  const innerMat = new THREE.MeshPhongMaterial({
+    color: 0x22d3ee,
+    emissive: 0x0ea5e9,
+    emissiveIntensity: 0.6,
+    flatShading: true,
+    shininess: 100,
+    transparent: true,
+    opacity: 0.85
+  });
+  const innerCore = new THREE.Mesh(innerGeom, innerMat);
+  coreGroup.add(innerCore);
+
+  // 3. Dual Concentric Orbital Rings
+  const ringGeom1 = new THREE.TorusGeometry(12.5, 0.16, 16, 100);
+  const ringMat1 = new THREE.MeshBasicMaterial({
+    color: 0x22d3ee,
+    transparent: true,
+    opacity: 0.75
+  });
+  const ring1 = new THREE.Mesh(ringGeom1, ringMat1);
+  ring1.rotation.x = Math.PI / 3;
+  coreGroup.add(ring1);
+
+  const ringGeom2 = new THREE.TorusGeometry(11, 0.12, 16, 100);
+  const ringMat2 = new THREE.MeshBasicMaterial({
+    color: 0xa855f7,
+    transparent: true,
+    opacity: 0.65
+  });
+  const ring2 = new THREE.Mesh(ringGeom2, ringMat2);
+  ring2.rotation.x = -Math.PI / 4;
+  ring2.rotation.y = Math.PI / 6;
+  coreGroup.add(ring2);
+
+  // 4. Floating Satellite Nodes along the orbits
+  const satGeom = new THREE.SphereGeometry(0.55, 16, 16);
+  const satMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const satellite1 = new THREE.Mesh(satGeom, satMat);
+  const satellite2 = new THREE.Mesh(satGeom, satMat);
+  coreGroup.add(satellite1);
+  coreGroup.add(satellite2);
+
+  // Lights
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+  scene.add(ambientLight);
+
+  const pointLight = new THREE.PointLight(0x22d3ee, 2.5, 60);
+  pointLight.position.set(12, 15, 20);
+  scene.add(pointLight);
+
+  const pointLight2 = new THREE.PointLight(0x6366f1, 2.5, 60);
+  pointLight2.position.set(-15, -12, -10);
+  scene.add(pointLight2);
+
+  // Interactive mouse tracking
+  let targetRotX = 0;
+  let targetRotY = 0;
+  let isDragging = false;
+  let prevMouseX = 0, prevMouseY = 0;
+
+  const heroWrap = document.getElementById('hero3dWrap');
+  if (heroWrap) {
+    heroWrap.addEventListener('mousemove', (e) => {
+      const rect = heroWrap.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      targetRotY = x * 1.2;
+      targetRotX = -y * 1.2;
+    });
+
+    heroWrap.addEventListener('mouseleave', () => {
+      targetRotX = 0;
+      targetRotY = 0;
+    });
+
+    // Touch support for mobile devices
+    heroWrap.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        const touch = e.touches[0];
+        const rect = heroWrap.getBoundingClientRect();
+        const x = ((touch.clientX - rect.left) / rect.width) * 2 - 1;
+        const y = ((touch.clientY - rect.top) / rect.height) * 2 - 1;
+        targetRotY = x * 1.2;
+        targetRotX = -y * 1.2;
+      }
+    }, { passive: true });
+  }
+
+  // Animation Loop
+  const clock = new THREE.Clock();
+
+  function animateHero() {
+    requestAnimationFrame(animateHero);
+    const t = clock.getElapsedTime();
+
+    // Constant rotation
+    outerSphere.rotation.y = t * 0.35;
+    outerSphere.rotation.x = t * 0.2;
+
+    innerCore.rotation.y = -t * 0.55;
+    innerCore.rotation.z = t * 0.35;
+
+    ring1.rotation.z = t * 0.45;
+    ring2.rotation.z = -t * 0.4;
+
+    // Satellites orbiting
+    satellite1.position.x = Math.cos(t * 1.2) * 12.5;
+    satellite1.position.y = Math.sin(t * 1.2) * 12.5 * Math.sin(Math.PI / 3);
+    satellite1.position.z = Math.sin(t * 1.2) * 12.5 * Math.cos(Math.PI / 3);
+
+    satellite2.position.x = Math.cos(-t * 1.5) * 11 * Math.cos(Math.PI / 6);
+    satellite2.position.y = Math.sin(-t * 1.5) * 11 * Math.sin(-Math.PI / 4);
+    satellite2.position.z = Math.sin(-t * 1.5) * 11;
+
+    // Smooth spring damping for mouse interaction
+    coreGroup.rotation.y += (targetRotY - coreGroup.rotation.y) * 0.08;
+    coreGroup.rotation.x += (targetRotX - coreGroup.rotation.x) * 0.08;
+
+    renderer.render(scene, camera);
+  }
+  animateHero();
+
+  // Resize handler
+  window.addEventListener('resize', () => {
+    if (!container) return;
+    const newW = container.clientWidth;
+    const newH = container.clientHeight;
+    camera.aspect = newW / newH;
+    camera.updateProjectionMatrix();
+    renderer.setSize(newW, newH);
+  });
+};
+
+// Initialize Three.js components once DOM is loaded
+window.addEventListener('DOMContentLoaded', () => {
+  initThreeBackground();
+  initHero3DScene();
+});
+
+// Run immediately if DOM is already ready
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+  initThreeBackground();
+  initHero3DScene();
+}
+
+</script>
+</body>
+</html>
+
